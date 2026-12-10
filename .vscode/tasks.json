@@ -1,0 +1,55 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Rust: install or update the toolchain",
+            "type": "shell",
+            "command": "rustup toolchain install stable",
+            "problemMatcher": []
+        },
+        {
+            "label": "Rust: format",
+            "type": "shell",
+            "command": "cargo fmt --all",
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "Rust: check",
+            "type": "shell",
+            "command": "cargo check",
+            "group": "build",
+            "problemMatcher": ["$rustc"]
+        },
+        {
+            "label": "Rust: build",
+            "type": "shell",
+            "command": "cargo build",
+            "group": "build",
+            "problemMatcher": ["$rustc"]
+        },
+        {
+            "label": "Rust: test",
+            "type": "shell",
+            "command": "cargo test",
+            "group": "test",
+            "problemMatcher": ["$rustc"]
+        },
+        {
+            "label": "Rust: run",
+            "type": "shell",
+            "command": "cargo run",
+            "problemMatcher": ["$rustc"]
+        },
+        {
+            "label": "Rust: full quality check",
+            "dependsOrder": "sequence",
+            "dependsOn": [
+                "Rust: format",
+                "Rust: check",
+                "Rust: test"
+            ],
+            "problemMatcher": []
+        }
+    ]
+}
